@@ -1560,7 +1560,7 @@
             });
         });
         
-        // ================ DETAIL MODAL - PERBAIKAN UTAMA ================
+        // ================ DETAIL MODAL - DIPERBAIKI UNTUK SATKER ================
         
         $(document).on('click', '.btn-detail', function() {
             const requestId = $(this).data('request-id');
@@ -1609,7 +1609,7 @@
         });
     });
     
-    // ================ FUNGSI RENDER DETAIL MODAL ================
+    // ================ FUNGSI RENDER DETAIL MODAL - DIPERBAIKI UNTUK SATKER ================
     
     function renderDetailModal(request) {
         const isMultiBarang = (request.details && request.details.length > 0) || 
@@ -1690,7 +1690,7 @@
             statusBadgeHtml = `<span class="badge bg-info"><i class="bi bi-truck me-1"></i>Dikirim</span>`;
         }
         
-        // ✅ PERBAIKAN: HTML untuk detail barang dengan SATKER
+        // ✅ PERBAIKAN UTAMA: HTML untuk detail barang dengan SATKER yang benar
         let detailBarangHtml = '';
         if (isMultiBarang && request.details && request.details.length > 0) {
             detailBarangHtml = `
@@ -1726,9 +1726,12 @@
                 const barangNama = detail.barang?.nama_barang || 'Nama tidak tersedia';
                 const barangSatuan = detail.barang?.satuan?.nama_satuan || 'unit';
                 
-                // ✅ PERBAIKAN: Ambil satker dari detail atau dari parent
+                // ✅ PERBAIKAN UTAMA: Ambil satker dengan prioritas yang benar
+                // 1. Satker dari detail itu sendiri
+                // 2. Satker dari parent permintaan
+                // 3. Tampilkan "-" jika tidak ada
                 const satkerNama = detail.satker?.nama_satker || 
-                                  (detail.satker_id === request.satker_id ? request.satker?.nama_satker : '-');
+                                  request.satker?.nama_satker || '-';
                 
                 const jumlah = detail.jumlah || 0;
                 

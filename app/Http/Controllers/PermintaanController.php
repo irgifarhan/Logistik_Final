@@ -108,7 +108,7 @@ class PermintaanController extends Controller
     }
     
     /**
-     * Show detail of a request
+     * Show detail of a request - DIPERBAIKI untuk SATKER
      */
     public function show($id)
     {
@@ -124,7 +124,7 @@ class PermintaanController extends Controller
                     $query->with([
                         'barang:id,kode_barang,nama_barang,satuan_id,keterangan',
                         'barang.satuan:id,nama_satuan',
-                        'satker:id,nama_satker,kode_satker' // ✅ SATKER DETAIL
+                        'satker:id,nama_satker,kode_satker' // ✅ Pastikan satker di-load
                     ])->orderBy('id');
                 },
                 'approver:id,name',
